@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 모든 읽기/쓰기는 callable Cloud Functions(Admin SDK)에서만 처리합니다.
+    // 브라우저에서 추첨표·계정·메시지 원본을 직접 조회할 수 없습니다.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5"><title>MANITTO — Secret Friend</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    :root{--bg:#f7f7f5;--paper:#fff;--ink:#171717;--muted:#858585;--line:#e8e8e5;--soft:#f0f0ed;--danger:#a33b3b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{width:min(100% - 36px,680px);margin:0 auto;padding:34px 0 70px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 18px}.brand{font-size:13px;letter-spacing:.22em;font-weight:700}.top small{font-size:10px;color:var(--muted);letter-spacing:.13em}.hero{padding:54px 0 34px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--muted)}h1{font-size:clamp(35px,8vw,54px);font-weight:500;letter-spacing:-.06em;margin:12px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.7}.panel{background:var(--paper);border:1px solid var(--line);padding:26px;margin:18px 0}.panel h2{font-size:17px;font-weight:600;margin:0 0 8px}.field{display:block;margin:19px 0 0}.field span{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid #cfcfcb;background:transparent;padding:11px 2px;outline:none;border-radius:0;color:var(--ink)}.field textarea{border:1px solid var(--line);padding:12px;min-height:96px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--ink)}.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:13px 18px;font-size:12px;letter-spacing:.04em}.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.35;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.notice{font-size:11px;color:var(--muted);line-height:1.7;margin-top:16px}.error{color:var(--danger);font-size:12px;margin-top:12px;min-height:18px}.hidden{display:none!important}.section-head{display:flex;align-items:center;justify-content:space-between;margin:34px 0 14px}.section-head h2{font-size:16px;margin:0;font-weight:600}.tag{font-size:10px;color:var(--muted);letter-spacing:.12em}.draw-name{font-size:32px;letter-spacing:-.05em;margin:22px 0 4px}.mission{padding:18px 0;border-top:1px solid var(--line)}.mission:first-of-type{border-top:0}.mission b{font-size:12px}.mission p{font-size:13px;line-height:1.7;margin:7px 0;color:#555}.message{border-top:1px solid var(--line);padding:17px 0}.message p{white-space:pre-wrap;line-height:1.7;font-size:13px;margin:7px 0}.message small{color:var(--muted);font-size:10px}.empty{font-size:12px;color:var(--muted);padding:18px 0}.footer{margin-top:55px;border-top:1px solid var(--line);padding-top:16px;color:#aaa;font-size:10px;letter-spacing:.08em}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#171717;color:white;padding:12px 17px;font-size:12px;z-index:10;max-width:calc(100% - 30px)}
+    @media(max-width:520px){.shell{width:calc(100% - 30px);padding-top:23px}.panel{padding:21px}.hero{padding-top:42px}.actions .btn{flex:1}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand">MANITTO</div><small>11 PEOPLE · 3 DAYS</small></header>
+  <section class="hero"><div class="eyebrow">SECRET FRIEND PROJECT</div><h1>작은 비밀,<br>다정한 마음.</h1><div class="sub">서로의 하루에 작은 즐거움을 더해 주세요.<br>3일 동안 비밀을 지키고, 마지막 날 서로의 인연을 확인해요.</div></section>
+
+  <section id="authView">
+    <div class="panel" id="registerBox">
+      <h2>처음 방문하셨나요?</h2><div class="sub">본인 이름을 선택하고 숫자 4자리 비밀번호를 설정해 주세요.</div>
+      <label class="field"><span>이름</span><select id="regName"><option value="">이름 선택</option></select></label>
+      <label class="field"><span>비밀번호 4자리</span><input id="regPin" inputmode="numeric" maxlength="4" placeholder="숫자 4자리"></label>
+      <div class="actions"><button class="btn" id="registerBtn">계정 만들기</button></div><div class="error" id="regError"></div>
+    </div>
+    <div class="panel">
+      <h2>다시 오셨나요?</h2><div class="sub">등록한 이름과 비밀번호로 로그인해 주세요.</div>
+      <label class="field"><span>이름</span><select id="loginName"><option value="">이름 선택</option></select></label>
+      <label class="field"><span>비밀번호 4자리</span><input id="loginPin" inputmode="numeric" maxlength="4" placeholder="숫자 4자리"></label>
+      <div class="actions"><button class="btn light" id="loginBtn">로그인</button></div><div class="error" id="loginError"></div>
+    </div>
+    <p class="notice">계정은 이름당 하나만 만들 수 있습니다. 비밀번호를 잊어버린 경우 자체 복구 기능은 제공되지 않으므로, 운영 전에 참가자끼리 안전하게 관리해 주세요.</p>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="section-head"><h2><span id="myName"></span>님의 마이페이지</h2><button class="btn light" id="logoutBtn">로그아웃</button></div>
+    <div class="panel" id="drawPanel"><div class="eyebrow">YOUR SECRET FRIEND</div><h2 style="margin-top:12px">나의 마니또</h2><div id="drawContent" class="sub">아직 추첨하지 않았습니다.</div><div class="actions"><button class="btn" id="drawBtn">마니또 추첨하기</button></div><div class="notice">추첨 결과는 본인에게만 표시됩니다. 한 번 추첨하면 변경할 수 없습니다.</div><div class="error" id="drawError"></div></div>
+    <div class="section-head"><h2>마니또에게 메시지</h2><span class="tag">PRIVATE MESSAGE</span></div>
+    <div class="panel"><div class="sub" id="messageTo">먼저 마니또를 추첨해 주세요.</div><label class="field"><span>메시지</span><textarea id="messageBody" maxlength="200" placeholder="마니또에게 전하고 싶은 말을 적어 주세요."></textarea></label><div class="actions"><button class="btn" id="sendMessageBtn" disabled>메시지 보내기</button></div><div class="notice">최대 200자 · 일반 메시지는 횟수 제한 없이 보낼 수 있습니다. 발신자는 익명으로 표시됩니다.</div><div class="error" id="messageError"></div></div>
+    <div class="section-head"><h2>오늘의 미션</h2><span class="tag" id="missionDayLabel">DAY —</span></div>
+    <div class="panel"><div id="missionText" class="sub">첫 추첨이 완료되면 3일 미션이 시작됩니다.</div><label class="field"><span>미션 답변</span><textarea id="missionBody" maxlength="500" placeholder="정성을 담아 작성해 주세요."></textarea></label><div class="actions"><button class="btn" id="sendMissionBtn" disabled>오늘의 미션 보내기</button></div><div class="notice">하루에 한 번 제출할 수 있습니다. 비난과 욕설은 금지하며, 지나치게 짧거나 성의 없는 답변은 삼가 주세요.</div><div class="error" id="missionError"></div></div>
+    <div class="section-head"><h2>받은 메시지</h2><span class="tag">INBOX</span></div>
+    <div class="panel" id="inbox"><div class="empty">아직 도착한 메시지가 없습니다.</div></div>
+    <div class="section-head"><h2>나를 뽑은 사람</h2><span class="tag">AFTER 3 DAYS</span></div>
+    <div class="panel" id="incomingReveal"><div class="empty">3일 미션이 끝나면 나를 마니또로 뽑은 사람이 공개됩니다.</div></div>
+  </section>
+  <footer class="footer">MANITTO · KEEP IT KIND · KEEP IT SECRET</footer>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+  import { getAuth, signInWithCustomToken, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+  import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
+
+  // Firebase Console > Project settings > Your apps 에서 발급받은 설정으로 교체하세요.
+  const firebaseConfig = {
+    apiKey: 'AIzaSyCfCkdM750_DBX7qjmttIiTbvDtHKWCs_c',
+    authDomain: 'idam-manitto.firebaseapp.com',
+    projectId: 'idam-manitto',
+    storageBucket: 'idam-manitto.firebasestorage.app',
+    messagingSenderId: '866145245445',
+    appId: '1:866145245445:web:746830f5f86a9b44cebf6c'
+  };
+  const PEOPLE = ['성준호','양이준','한여운','류건하','석시원','표건','강도윤','백해인','강유현','장조은','한겨울'];
+  const missions = [
+    {title:'DAY 1 · 첫인상',text:'마니또에 대한 첫인상을 적어 보내 주세요.'},
+    {title:'DAY 2 · 칭찬 세 가지',text:'마니또의 좋은 점이나 장점 세 가지를 적어 보내 주세요.'},
+    {title:'DAY 3 · 전하고 싶은 말',text:'마니또에게 해주고 싶은 말을 진심을 담아 전해 주세요.'}
+  ];
+  const ready = !firebaseConfig.apiKey.startsWith('YOUR_') && !firebaseConfig.projectId.startsWith('YOUR_');
+  const $ = id => document.getElementById(id);
+  PEOPLE.forEach(n=>{['regName','loginName'].forEach(id=>{const o=document.createElement('option');o.value=n;o.textContent=n;$(id).append(o)})});
+  let app,auth,functions,currentName='';
+  if(ready){app=initializeApp(firebaseConfig);auth=getAuth(app);functions=getFunctions(app,'asia-northeast3');onAuthStateChanged(auth,async user=>{if(user){currentName=user.displayName||user.email||'참가자';$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('myName').textContent=currentName;await refresh()}else{$('authView').classList.remove('hidden');$('appView').classList.add('hidden')}})}
+  function call(name,data={}){return httpsCallable(functions,name)(data).then(r=>r.data)}
+  function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2500)}
+  function err(id,e){$(id).textContent=e?.message?.replace('Firebase:','').trim()||'요청을 처리하지 못했습니다.'}
+  function validatePin(v){return /^\d{4}$/.test(v)}
+  $('registerBtn').onclick=async()=>{if(!ready)return toast('Firebase 설정을 먼저 완료해 주세요.');$('regError').textContent='';const name=$('regName').value,pin=$('regPin').value;if(!name||!validatePin(pin))return err('regError',{message:'이름을 선택하고 숫자 4자리를 입력해 주세요.'});try{const r=await call('registerAccount',{name,pin});await signInWithCustomToken(auth,r.token)}catch(e){err('regError',e)}};
+  $('loginBtn').onclick=async()=>{if(!ready)return toast('Firebase 설정을 먼저 완료해 주세요.');$('loginError').textContent='';const name=$('loginName').value,pin=$('loginPin').value;if(!name||!validatePin(pin))return err('loginError',{message:'이름과 숫자 4자리를 확인해 주세요.'});try{const r=await call('loginAccount',{name,pin});await signInWithCustomToken(auth,r.token)}catch(e){err('loginError',e)}};
+  $('logoutBtn').onclick=()=>signOut(auth);
+  $('drawBtn').onclick=async()=>{try{$('drawError').textContent='';$('drawBtn').disabled=true;await call('drawManitto');await refresh();toast('마니또 추첨이 완료됐어요.')}catch(e){err('drawError',e)}finally{$('drawBtn').disabled=false}};
+  $('sendMessageBtn').onclick=async()=>{try{$('messageError').textContent='';const body=$('messageBody').value.trim();if(!body)return err('messageError',{message:'메시지를 입력해 주세요.'});await call('sendMessage',{body});$('messageBody').value='';await refresh();toast('메시지를 보냈어요.')}catch(e){err('messageError',e)}};
+  $('sendMissionBtn').onclick=async()=>{try{$('missionError').textContent='';const body=$('missionBody').value.trim();if(body.length<20)return err('missionError',{message:'미션은 20자 이상 정성껏 작성해 주세요.'});await call('sendMission',{body});$('missionBody').value='';await refresh();toast('오늘의 미션을 완료했어요.')}catch(e){err('missionError',e)}};
+  let revealRefreshTimer;
+  async function refresh(){const d=await call('getDashboard');currentName=d.name;$('myName').textContent=d.name;
+    if(d.target){$('drawContent').innerHTML=`<div class="draw-name"></div><div class="sub">당신이 챙겨 줄 마니또예요.</div>`;$('drawContent').querySelector('.draw-name').textContent=d.target;$('drawBtn').classList.add('hidden');$('messageTo').textContent=`받는 사람: ${d.target} · 발신자는 익명으로 표시됩니다.`;$('sendMessageBtn').disabled=false}else{$('drawContent').textContent='아직 추첨하지 않았습니다.';$('drawBtn').classList.remove('hidden');$('messageTo').textContent='먼저 마니또를 추첨해 주세요.';$('sendMessageBtn').disabled=true}
+    const day=d.missionDay;$('missionDayLabel').textContent=day?`DAY ${day}`:(d.missionFinished?'MISSION COMPLETE':'DAY —');if(day){$('missionText').innerHTML=`<b>${missions[day-1].title}</b><p>${missions[day-1].text}</p>`;$('sendMissionBtn').disabled=!!d.missionSent;$('sendMissionBtn').textContent=d.missionSent?'오늘의 미션 완료':'오늘의 미션 보내기';$('missionBody').disabled=!!d.missionSent}else if(d.missionFinished){$('missionText').textContent='3일 미션이 모두 종료되었습니다. 이제 나를 마니또로 뽑은 사람을 확인할 수 있습니다.';$('sendMissionBtn').disabled=true;$('missionBody').disabled=true}else{$('missionText').textContent='첫 추첨이 완료되면 3일 미션이 시작됩니다.';$('sendMissionBtn').disabled=true}
+    $('inbox').innerHTML='';if(!d.messages.length){$('inbox').innerHTML='<div class="empty">아직 도착한 메시지가 없습니다.</div>'}else d.messages.forEach(m=>{const el=document.createElement('div');el.className='message';const title=m.kind==='mission'?`DAY ${m.day} 미션`:'익명의 메시지';const date=new Date(m.createdAt).toLocaleString('ko-KR');const p=document.createElement('p');p.textContent=m.body;el.innerHTML=`<small>${title} · ${date}</small>`;el.append(p);const b=document.createElement('button');b.className='btn light';b.textContent='이미지로 저장';b.onclick=()=>saveMessageImage(title,m.body,date);el.append(b);$('inbox').append(el)});
+    const incoming=$('incomingReveal');incoming.innerHTML='';if(!d.missionFinished){incoming.innerHTML='<div class="empty">3일 미션이 끝나면 나를 마니또로 뽑은 사람이 공개됩니다.</div>'}else if(!d.allDrawn){incoming.innerHTML='<div class="empty">3일이 지났습니다. 모든 참가자의 추첨이 완료되면 공개됩니다.</div>'}else if(d.incoming){const title=document.createElement('div');title.className='draw-name';title.textContent=d.incoming;const desc=document.createElement('div');desc.className='sub';desc.textContent='당신을 마니또로 뽑았던 사람이에요.';incoming.append(title,desc)}else{incoming.innerHTML='<div class="empty">나를 뽑은 사람을 확인할 수 없습니다.</div>'}
+    if(revealRefreshTimer)clearTimeout(revealRefreshTimer);if(d.revealAt&&!d.missionFinished){const wait=Math.max(1000,Math.min(d.revealAt-Date.now()+1000,2147483000));revealRefreshTimer=setTimeout(()=>refresh().catch(()=>{}),wait)}
+  }
+  function saveMessageImage(title,body,date){const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=1000;c.height=700;ctx.fillStyle='#f7f7f5';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#171717';ctx.font='600 24px sans-serif';ctx.fillText('MANITTO',70,85);ctx.strokeStyle='#deded9';ctx.beginPath();ctx.moveTo(70,115);ctx.lineTo(930,115);ctx.stroke();ctx.font='500 30px sans-serif';ctx.fillText(title,70,190);ctx.font='26px sans-serif';ctx.fillStyle='#333';wrapText(ctx,body,70,270,850,48);ctx.font='18px sans-serif';ctx.fillStyle='#999';ctx.fillText(date,70,630);ctx.fillText('KEEP IT KIND · KEEP IT SECRET',70,665);const a=document.createElement('a');a.download='manitto-message.png';a.href=c.toDataURL('image/png');a.click()}
+  function wrapText(ctx,text,x,y,maxWidth,lineHeight){let line='';for(const ch of text){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=ch;y+=lineHeight}else line=test}if(line)ctx.fillText(line,x,y)}
+  if(!ready){$('registerBtn').disabled=true;$('loginBtn').disabled=true;const n=document.createElement('div');n.className='notice';n.textContent='설치 전 미리보기입니다. README의 Firebase 설정을 완료하면 실제 로그인·추첨·메시지 기능이 활성화됩니다.';$('authView').prepend(n)}
+</script>
+</body></html>
